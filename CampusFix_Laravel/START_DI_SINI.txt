@@ -1,0 +1,31 @@
+CAMPUSFIX — PANDUAN CEPAT WINDOWS / VS CODE
+=========================================
+
+Proyek ini SUDAH berisi kode Laravel. TIDAK perlu composer create-project lagi.
+
+1) Extract ZIP, lalu di VS Code buka folder "CampusFix_Laravel".
+2) Buka terminal PowerShell.
+3) Jalankan:
+      php -v
+      composer install
+      Copy-Item .env.example .env
+      php artisan key:generate
+4) Jalankan MySQL lokal (MySQL Server / XAMPP / Laragon).
+5) Buat database kosong bernama campusfix di phpMyAdmin.
+6) Edit .env bila DB_USERNAME/DB_PASSWORD tidak sama dengan contoh.
+7) Jalankan:
+      php artisan config:clear
+      php artisan migrate --seed
+      php artisan serve
+8) Buka http://127.0.0.1:8000
+
+Akun DEMO lokal:
+- Admin:    admin@campusfix.test    | Admin12345!
+- Teknisi:  teknisi@campusfix.test  | Teknisi12345!
+- Pelapor:  pelapor@campusfix.test  | Pelapor12345!
+
+Jangan gunakan akun demo pada hosting publik. Lihat README.md
+untuk panduan production, akun admin aman, dan penjelasan fitur.
+
+Catatan: "composer install" butuh internet untuk mengunduh vendor.
+Untuk tes otomatis, aktifkan PDO SQLite dan jalankan php artisan test.
